@@ -98,10 +98,13 @@ public class Enemy : MonoBehaviour
 
         if (hit2D.collider != null)
         {
-            IDamage damageable = hit2D.collider.GetComponent<IDamage>();
-            if (damageable != null)
+            if (!hit2D.collider.CompareTag(gameObject.tag))
             {
-                damageable.TakeDamage(10);
+                IDamage damageable = hit2D.collider.GetComponent<IDamage>();
+                if (damageable != null)
+                {
+                    damageable.TakeDamage(10);
+                }
             }
         }
     }

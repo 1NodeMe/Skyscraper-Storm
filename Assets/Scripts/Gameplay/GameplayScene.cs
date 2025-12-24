@@ -12,37 +12,20 @@ public class GameplayManager: MonoBehaviour
     {
         player = GameObject.FindWithTag("Player");
         AHealth playerHealth = player.GetComponent<AHealth>();
-        playerHealth.ResetHealth(); // Респавн игрока с полным здоровьем
-
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        HandleGameState();
-    }
-
-    public void HandleGameState()
-    {
-        var gameState = GameManager.Instance.CurrentState;
-        switch (gameState)
+        playerHealth.ResetHealth();
+        
+        if(PlayerPrefs.GetInt("NewGame") != 1)
         {
-            case GameState.MainMenu:
-                // Handle main menu logic
-                break;
-            case GameState.Playing:
-                // Handle playing logic
-                break;
-            case GameState.Paused:
-                // Handle paused logic
-                break;
-            case GameState.GameOver:
-                // Handle game over logic
-                break;
-            case GameState.GameActive:
-                // Handle active game logic
-                break;
+            PlayerPrefs.SetInt("NewGame", 1);
+            PlayerPrefs.SetInt("Money", 0);
+            PlayerPrefs.SetInt("KilledEnemies", 0);
+            PlayerPrefs.Save();
         }
+
+        SaveManager.Instance.LoadSave();
+        UIManager.Instance.UpdateUi();
+
     }
+
+   
 }

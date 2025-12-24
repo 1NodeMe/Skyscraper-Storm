@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShooterManager : MonoBehaviour
@@ -11,7 +12,7 @@ public class ShooterManager : MonoBehaviour
     public AimSystem aimSystem; // источник направления прицела (камера/игрок)
     private ParticleSystem muzzleEffect;
     public Transform firePoint; // точка выстрела (ствол оружия), опционально
-
+    public bool isPlayer;
     private float nextShootTime;
         
     void Awake()
@@ -61,10 +62,13 @@ public class ShooterManager : MonoBehaviour
 
         if (hit2D.collider != null)
         {
-            IDamage damageable = hit2D.collider.GetComponent<IDamage>();
-            if (damageable != null)
+            if (!hit2D.collider.CompareTag(gameObject.tag))
             {
-                damageable.TakeDamage(shootDamage);
+                IDamage damageable = hit2D.collider.GetComponent<IDamage>();
+                if (damageable != null)
+                {
+                    damageable.TakeDamage(shootDamage);
+                }
             }
         }
 

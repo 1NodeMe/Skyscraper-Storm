@@ -6,7 +6,7 @@ public enum GameState
     Playing,
     Paused,
     GameOver,
-    GameActive
+    GameUI
 }
 
 public class GameManager : MonoBehaviour
@@ -14,8 +14,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [Header("Current State")]
-    [SerializeField] public int money = 0; 
-    
+    [SerializeField] public int money = 0;
+    [SerializeField] public int killedEnemy = 0;
+
     [SerializeField] private GameState currentState = GameState.MainMenu;
 
     public GameState CurrentState => currentState;
@@ -34,8 +35,10 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-money = PlayerPrefs.GetInt("Money");
+        money = PlayerPrefs.GetInt("Money");
+        killedEnemy = PlayerPrefs.GetInt("KilledEnemies");
     }
+
     public void SetState(GameState newState)
     {
         if (currentState == newState)
@@ -53,7 +56,9 @@ money = PlayerPrefs.GetInt("Money");
                 Time.timeScale = 1f;
                 break;
             case GameState.Playing:
-            case GameState.GameActive:
+                Time.timeScale = 1f;
+                break;
+            case GameState.GameUI:
                 Time.timeScale = 1f;
                 break;
             case GameState.Paused:
@@ -68,25 +73,17 @@ money = PlayerPrefs.GetInt("Money");
     public void GoToMainMenu()
     {
         SetState(GameState.MainMenu);
+        SceneManagerr.Instance.OpenMainMenu();
     }
 
     public void StartGame()
     {
-        bool isFirstGame = PlayerPrefs.GetInt("NewGame") == 1;
-        if(isFirstGame)
-        {
-            ResumeGame();
-        }
-        else
-        {
-            {   PlayerPrefs.SetInt("NewGame", 1); }
-            StartNewGame();
-        }
+        SetState(GameState.Playing);
     }
 
     public void PauseGame()
     {
-        SetState(GameState.Paused);
+        SetState(GameState.Playing);
     }
 
     public void ResumeGame()
@@ -96,28 +93,18 @@ money = PlayerPrefs.GetInt("Money");
 
     public void GameOver()
     {
-        SetState(GameState.GameOver);
-        //Вызов результатов
+        UIManager.Instance.ShowGameOverUI();
     }
 
     public void AddMoney(int amount)
     {
-        amount++;
+        money+=amount;
         PlayerPrefs.SetInt("Money", money);
     }   
-    
-    public void ResetSaves()
+
+    public void AddKill()
     {
-        //Money
-        money = 0;
-        PlayerPrefs.SetInt("Money", money);
-
-        //Other saves can be added here
-    }
-
-    public void StartNewGame()
-        {
-        ResetSaves();
-        SetState(GameState.Playing);
+               killedEnemy++;
+        PlayerPrefs.SetInt("KilledEnemies", killedEnemy);
     }
 }

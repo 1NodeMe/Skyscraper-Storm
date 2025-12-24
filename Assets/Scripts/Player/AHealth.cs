@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,6 +43,17 @@ public class AHealth : MonoBehaviour, IHealth, IDamage
     }
     public void Die()
     {
+        if (gameObject.CompareTag("Player"))
+        {
+            GameManager.Instance.GameOver();
+        }
+        else
+        {
+            GameManager.Instance.AddKill();
+            GameManager.Instance.AddMoney(150);
+            UIManager.Instance.UpdateUi();
+        }
+        SaveManager.Instance.SaveGame();
         gameObject.SetActive(false);
     }
 }

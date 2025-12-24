@@ -68,5 +68,10 @@ public class InputManager : MonoBehaviour
             OnFirePressed?.Invoke();
         if (FireReleased)
             OnFireReleased?.Invoke();
+
+        if(Input.GetKey(KeyCode.Escape))
+        {
+            UIManager.Instance.pauseMenu.Toggle();
+        }
     }
 }
